@@ -1,0 +1,82 @@
+/* Météo Leuze — habillage « Domaine » (Réglages → Style).
+   Uniquement l'apparence : rien ici ne touche aux mesures, aux prévisions, aux alertes ni au comportement.
+   Tout est limité à :root[data-style="domaine"] ; sans cet attribut, l'app reste exactement comme avant.
+   Même famille visuelle que Maison, Potager et le hub : papier crème, vert sauge, ambre, Manrope + Lora. */
+
+:root[data-style="domaine"]{
+  --bg:#f7f6f0; --surface:#fffefa; --sunk:#efeee5; --ink:#243e35; --muted:#5f6f66; --line:#e6e4d8;
+  --data:#3c7896; --dew:#4f7a55; --accent:#c98a2a; --rain:#3f7fb0; --sun:#d9962a; --cloud:#b9c2bc; --moon:#a6b4ad;
+  --cold:#3c7896; --warm:#c4663a; --warn:#ad6a17; --warn-bg:#f9eedb; --bad:#b0412e; --ok:#4f7a55;
+  --vert:#365e4e; --vert-ink:#fffdf6; --vert-bg:#e6eee4;
+  --ombre:0 4px 14px rgb(78 71 36 / .06),0 1px 3px rgb(53 53 32 / .05);
+  --voile:247 246 240;
+  --f-display:"Manrope",system-ui,-apple-system,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-titre:"Lora",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root[data-style="domaine"]:not([data-theme="light"]){
+  --bg:#17231f; --surface:#22332d; --sunk:#1c2b26; --ink:#fff8e6; --muted:#b9c8bd; --line:#34463e;
+  --data:#7fb6d3; --dew:#8fc39c; --accent:#f0b44c; --rain:#7fb6d3; --sun:#f0b44c; --cloud:#6f8278; --moon:#cfd9d2;
+  --cold:#7fb6d3; --warm:#ee9466; --warn:#f0b35a; --warn-bg:#382d1c; --bad:#f08f7e; --ok:#8fc39c;
+  --vert:#5f9077; --vert-ink:#fffdf6; --vert-bg:#24372d;
+  --ombre:0 4px 14px rgb(0 0 0 / .18);
+  --voile:34 51 45;
+  color-scheme:dark}}
+:root[data-style="domaine"][data-theme="dark"]{
+  --bg:#17231f; --surface:#22332d; --sunk:#1c2b26; --ink:#fff8e6; --muted:#b9c8bd; --line:#34463e;
+  --data:#7fb6d3; --dew:#8fc39c; --accent:#f0b44c; --rain:#7fb6d3; --sun:#f0b44c; --cloud:#6f8278; --moon:#cfd9d2;
+  --cold:#7fb6d3; --warm:#ee9466; --warn:#f0b35a; --warn-bg:#382d1c; --bad:#f08f7e; --ok:#8fc39c;
+  --vert:#5f9077; --vert-ink:#fffdf6; --vert-bg:#24372d;
+  --ombre:0 4px 14px rgb(0 0 0 / .18);
+  --voile:34 51 45;
+  color-scheme:dark}
+
+/* ——— typographie ——— */
+[data-style="domaine"] body{font-weight:500;letter-spacing:-.005em}
+[data-style="domaine"] :is(.st b,.panel h3,.hhead b){font-family:var(--f-titre);font-weight:600;letter-spacing:0}
+[data-style="domaine"] .st b{font-size:17px}
+[data-style="domaine"] :is(.big,.tile .v,.rd b,.hr .tp,.day .lo,.day .hi,.stat .v){font-weight:700;letter-spacing:-.02em}
+[data-style="domaine"] :is(.lbl,h2){letter-spacing:.06em;font-weight:700}
+
+/* ——— surfaces : papier, coins doux, ombre légère ——— */
+[data-style="domaine"] :is(.card,.ib,.chip,.btn,.more){border-color:var(--line)}
+[data-style="domaine"] .card{border-radius:20px;box-shadow:var(--ombre)}
+[data-style="domaine"] .ib{box-shadow:var(--ombre)}
+[data-style="domaine"] .windy{border-radius:0 0 19px 19px}
+[data-style="domaine"] .metar code{background:var(--sunk);border-color:var(--line);border-radius:10px}
+[data-style="domaine"] .panel{border-radius:24px 24px 0 0}
+[data-style="domaine"] :is(.field input,.field select,.hpick input,.hpick select){background:var(--surface);border-radius:12px}
+
+/* ——— accents : vert sauge ——— */
+[data-style="domaine"] .tabs button[aria-selected="true"]{color:var(--vert)}
+[data-style="domaine"] .chip[aria-pressed="true"]{background:var(--vert);border-color:var(--vert);color:var(--vert-ink)}
+[data-style="domaine"] .btn.pri{background:var(--vert);border-color:var(--vert);color:var(--vert-ink)}
+[data-style="domaine"] .tabs{background:color-mix(in srgb,var(--surface) 94%,transparent)}
+[data-style="domaine"] :is(.ib,.chip,.seg button,.btn,.tabs button):focus-visible{outline-color:var(--vert)}
+[data-style="domaine"] .ck input{accent-color:var(--vert)}
+
+/* ——— direct : paysage de saison derrière la température ——— */
+[data-style="domaine"] .hero{position:relative;isolation:isolate;margin-top:12px;padding:18px 16px 16px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--ombre);overflow:hidden}
+[data-style="domaine"] .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:170px;z-index:-1;background:linear-gradient(180deg,rgb(var(--voile) / .05) 0%,rgb(var(--voile) / .3) 45%,rgb(var(--voile) / .88) 82%,var(--surface) 100%),url(art/ete.webp) center top/cover no-repeat}
+[data-style="domaine"][data-saison="automne"] .hero::before{background-image:linear-gradient(180deg,rgb(var(--voile) / .05) 0%,rgb(var(--voile) / .3) 45%,rgb(var(--voile) / .88) 82%,var(--surface) 100%),url(art/automne.webp)}
+[data-style="domaine"][data-saison="hiver"] .hero::before{background-image:linear-gradient(180deg,rgb(var(--voile) / .05) 0%,rgb(var(--voile) / .3) 45%,rgb(var(--voile) / .88) 82%,var(--surface) 100%),url(art/hiver.webp)}
+[data-style="domaine"] .hero .big{text-shadow:0 1px 18px rgb(var(--voile) / .9)}
+[data-style="domaine"] .hero .sky{background:rgb(var(--voile) / .78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px;padding:6px 10px}
+[data-style="domaine"] .hero .facts{margin-top:14px}
+
+/* ——— tuiles illustrées ——— */
+[data-style="domaine"] .tile{position:relative}
+[data-style="domaine"] .tile .art{display:block;position:absolute;top:8px;right:8px;width:58px;height:58px;object-fit:contain;pointer-events:none;mix-blend-mode:multiply}
+[data-style="domaine"] .tile.w2 .art{top:8px;right:10px;width:42px;height:42px}
+[data-style="domaine"] .tile.w2 :is(.split,.windt){margin-top:16px}
+@media (prefers-color-scheme: dark){[data-style="domaine"]:not([data-theme="light"]) .tile .art{mix-blend-mode:normal;border-radius:12px;opacity:.9}}
+[data-style="domaine"][data-theme="dark"] .tile .art{mix-blend-mode:normal;border-radius:12px;opacity:.9}
+/* le texte ne passe pas sous l'illustration */
+[data-style="domaine"] .tile:not(.w2) :is(.lbl,.v){padding-right:56px}
+
+/* ——— écran de la cuisine (27" portrait) ——— */
+@media (min-width:1000px) and (min-height:1500px){
+  [data-style="domaine"] .hero::before{height:240px}
+  [data-style="domaine"] .tile .art{width:84px;height:84px}
+}

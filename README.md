@@ -6,6 +6,11 @@ prévisions, METAR et TAF de Charleroi (EBCI, source NOAA aviationweather.gov), 
 **Utiliser l'app** : https://razor-back1.github.io/Meteo/ — sur iPhone, ouvrir dans Safari →
 Partager → « Sur l'écran d'accueil ».
 
+## Style (habillage)
+
+Réglages → **Style** : « Classique » (d'origine, par défaut) ou « Domaine » (style commun aux apps de la maison : papier crème, vert sauge, paysage de saison et illustrations).
+Uniquement l'apparence (`theme-domaine.css`, illustrations dans `art/`), choix mémorisé par appareil.
+
 ## Alertes pluie
 
 Réglages (roue dentée) → Alertes pluie. Les notifications sont envoyées par le relais Cloudflare du

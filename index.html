@@ -16,7 +16,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700;800&family=Lora:wght@500;600&display=swap">
+<link rel="stylesheet" href="theme-domaine.css">
+<script>/* habillage choisi dans Réglages, posé avant le premier rendu (sans clignotement) */try{if(localStorage.getItem('meteo-style')==='"domaine"'){const r=document.documentElement,m=new Date().getMonth();r.setAttribute('data-style','domaine');r.setAttribute('data-saison',m>=2&&m<=7?'ete':m>=8&&m<=10?'automne':'hiver')}}catch(e){}</script>
 <style>
 /* Layout : une colonne d'instruments lisible au pouce — direct en haut, tuiles, courbes, prévisions, carnet 7 jours. */
 :root{
@@ -83,6 +85,7 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
 .w2{grid-column:span 2}
+.tile .art{display:none} /* illustrations : seulement avec le style « Domaine » */
 .tile .v{font:600 30px/1.05 var(--f-display);font-variant-numeric:tabular-nums;margin-top:6px}
 .tile .v small{font-size:15px;font-weight:500;color:var(--muted);margin-left:3px}
 .tile .s{font-size:13px;color:var(--muted);margin-top:6px;display:grid;gap:2px}
@@ -304,7 +307,7 @@ tr[data-k]:active td,tr[data-m]:active td{background:var(--sunk)}
 
   <section class="grid" aria-label="Instruments">
     <article class="card tile w2">
-      <div class="lbl">Vent</div>
+      <div class="lbl">Vent</div><img class="art" src="art/vent.webp" alt="" loading="lazy" decoding="async">
       <div class="windt">
         <svg class="dial" id="dial" viewBox="0 0 128 128" role="img" aria-label="Direction du vent"></svg>
         <div>
@@ -314,24 +317,24 @@ tr[data-k]:active td,tr[data-m]:active td{background:var(--sunk)}
       </div>
     </article>
     <article class="card tile">
-      <div class="lbl">Pluie aujourd'hui</div>
+      <div class="lbl">Pluie aujourd'hui</div><img class="art" src="art/pluie.webp" alt="" loading="lazy" decoding="async">
       <div class="v num" id="rTot">–</div>
       <div class="s" id="rTxt"></div>
     </article>
     <article class="card tile">
-      <div class="lbl">Humidité</div>
+      <div class="lbl">Humidité</div><img class="art" src="art/humidite.webp" alt="" loading="lazy" decoding="async">
       <div class="v num" id="hum">–</div>
       <div class="s" id="hTxt"></div>
     </article>
     <article class="card tile w2">
-      <div class="lbl">Pression (QNH)</div>
+      <div class="lbl">Pression (QNH)</div><img class="art" src="art/pression.webp" alt="" loading="lazy" decoding="async">
       <div class="split">
         <div><div class="v num" id="pNow">–</div><div class="s" id="pTxt"></div></div>
         <svg class="spark" id="pSpark" viewBox="0 0 132 46" aria-hidden="true"></svg>
       </div>
     </article>
     <article class="card tile w2">
-      <div class="lbl">Soleil</div>
+      <div class="lbl">Soleil</div><img class="art" src="art/soleil.webp" alt="" loading="lazy" decoding="async">
       <div class="split">
         <div><div class="v num" id="uv">–</div><div class="s" id="sTxt"></div></div>
         <div class="s" id="sun2" style="text-align:right"></div>
@@ -443,6 +446,7 @@ tr[data-k]:active td,tr[data-m]:active td{background:var(--sunk)}
     <h3>Réglages</h3>
     <div class="field"><label for="fId">Identifiant de la station</label><input id="fId" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
     <div class="field"><label for="fKey">Clé API Weather Underground</label><input id="fKey" autocomplete="off" spellcheck="false"><small>wunderground.com › Mon profil › API Keys</small></div>
+    <div class="field"><label>Style</label><div class="seg wide" id="styleSeg" role="group" aria-label="Style"><button type="button" data-style-v="classique">Classique</button><button type="button" data-style-v="domaine">Domaine</button></div><small>« Domaine » : le style commun à toutes les apps de la maison. Seule l’apparence change, sur cet appareil.</small></div>
     <div class="field"><label for="fWind">Unité du vent</label><select id="fWind"><option value="kmh">km/h</option><option value="kt">nœuds (kt)</option><option value="ms">m/s</option></select></div>
     <fieldset class="notif" id="nfBox">
       <legend>Alertes pluie</legend>
@@ -1161,6 +1165,13 @@ function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout
 const sheet=$('sheet');
 $('btnSet').addEventListener('click',()=>{$('fId').value=cfg.id;$('fKey').value=cfg.key;$('fWind').value=cfg.wind;sheet.hidden=false;nfRender()});
 $('setCancel').addEventListener('click',()=>sheet.hidden=true);
+/* Habillage : uniquement l'apparence (theme-domaine.css), appliqué tout de suite et mémorisé sur cet appareil. */
+function appliquerStyle(){const st=LS.get('meteo-style','classique'),r=document.documentElement,m=new Date().getMonth();
+  if(st==='domaine'){r.setAttribute('data-style','domaine');r.setAttribute('data-saison',m>=2&&m<=7?'ete':m>=8&&m<=10?'automne':'hiver')}else{r.removeAttribute('data-style');r.removeAttribute('data-saison')}
+  const c=st==='domaine'?['#f7f6f0','#17231f']:['#eef1f4','#0b131b'];document.querySelectorAll('meta[name="theme-color"]').forEach(x=>x.setAttribute('content',/dark/.test(x.media)?c[1]:c[0]));
+  document.querySelectorAll('#styleSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.styleV===st)))}
+$('styleSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-style-v]');if(!b)return;LS.set('meteo-style',b.dataset.styleV);appliquerStyle()});
+appliquerStyle();
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.hidden=true});
 $('setReset').addEventListener('click',()=>{$('fId').value=DEF.id;$('fKey').value=DEF.key;$('fWind').value=DEF.wind});
 $('setForm').addEventListener('submit',e=>{e.preventDefault();const id=$('fId').value.trim().toUpperCase()||DEF.id,key=$('fKey').value.trim()||DEF.key,changed=id!==cfg.id||key!==cfg.key;
